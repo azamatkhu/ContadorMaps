@@ -10,21 +10,14 @@ public class MainContadorMaps {
         boolean programa = true;
 
         while (programa) {
-            // Un menu grafico para el usuario
-            System.out.println("----------------------------------");
-            System.out.println("- Inicio");
-            System.out.println("- Contacto");
-            System.out.println("- Productos");
-            System.out.println(" ");
+            System.out.println("Escribe un nombre de pagina que quieres visitar");
             System.out.println("Para salir de programa, escribe 'Fin'. ");
-            System.out.println("---- Escribe una pagina que quieres visitar -------------");
 
             String paginaEntrante = sc.nextLine();
             // Pasamos la pagina a minusculas, para que el usuario podria poner como quiera la pagina.
             String pagina = paginaEntrante.toLowerCase();
 
-            // Si la opcion es inicio o contacto o productos, lo contamos como ha visitado la pagina.
-            if (pagina.equals("inicio") || pagina.equals("contacto") || pagina.equals("productos")) {
+            if (!pagina.equals("fin")) {
                 System.out.println("Has visitado la pagina " + pagina);
 
                 // Si es la primer vez que el usuario visita la pagina, lo ponemos con el valor 1
@@ -35,8 +28,8 @@ public class MainContadorMaps {
                     int visitas = paginas.get(pagina);
                     paginas.put(pagina, visitas + 1);
                 }
-            // Si la pagina o opcion es fin, mostramos todas las paginas visitadas y paramos la programa
-            } else if (pagina.equals("fin")){
+                // Si la pagina o opcion es fin, mostramos todas las paginas visitadas y paramos la programa
+            } else {
                 System.out.println("Paginas visitadas: ");
 
                 for (Map.Entry<String, Integer> p : paginas.entrySet()) {
@@ -44,12 +37,8 @@ public class MainContadorMaps {
                 }
 
                 programa = false;
-            // Lo manejamos para las paginas que no existen.
-            } else {
-                System.out.println("La pagina no existe!");
             }
         }
-
         sc.close();
     }
 }
